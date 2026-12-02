@@ -4,357 +4,223 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Happy Birthday!</title>
+<title>Happy Birthday Badmosh!</title>
 
 <style>
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    background: #fce4ec;
-    color: #a34d70;
-    font-family: Georgia, serif;
+    margin: 0;
     min-height: 100vh;
+    background: #fce4ec;
+    font-family: Georgia, serif;
+    text-align: center;
+    color: #713b50;
     overflow-x: hidden;
 }
 
 .banner {
     display: flex;
     justify-content: center;
-    position: absolute;
-    width: 100%;
-    top: 0;
-    z-index: 5;
-    padding: 12px 4px 0;
-}
-
-.banner::before {
-    content: "";
-    position: absolute;
-    top: 12px;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background: #b76e8d;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 15px 5px;
+    border-top: 4px solid #d88ba8;
+    border-bottom: 4px solid #d88ba8;
+    background: #f8c8dc;
 }
 
 .flag {
-    width: 34px;
-    height: 45px;
-    clip-path: polygon(0 0,100% 0,50% 100%);
-    position: relative;
-    margin: 0 3px;
+    width: 0;
+    height: 0;
+    border-left: 18px solid transparent;
+    border-right: 18px solid transparent;
+    border-top: 32px solid #c96d91;
 }
 
-.flag:nth-child(4n+1) {background:#f8aebe;}
-.flag:nth-child(4n+2) {background:#f7c8d5;}
-.flag:nth-child(4n+3) {background:#fff0f4;}
-.flag:nth-child(4n+4) {background:#e8a3bd;}
-
-.music-btn {
-    position: fixed;
-    top: 75px;
-    right: 15px;
-    z-index: 10;
-    background: #c96f95;
-    color: white;
-    border: none;
-    border-radius: 30px;
-    padding: 11px 16px;
-    cursor: pointer;
-    box-shadow: 0 3px 10px #b76e8d55;
-}
-
-.container {
-    max-width: 850px;
-    width: 92%;
-    margin: auto;
-    padding: 115px 10px 50px;
-    text-align: center;
+.flag:nth-child(even) {
+    border-top-color: #f4a9c4;
 }
 
 h1 {
-    font-size: clamp(28px, 7vw, 43px);
-    margin-bottom: 12px;
-    color: #ad527a;
+    margin: 28px 10px 10px;
+    color: #b34470;
+    font-size: 30px;
 }
 
-.subtitle {
-    margin-bottom: 25px;
-    font-size: 17px;
-}
-
-/* Confetti */
-
-.confetti {
+.music-button {
     position: fixed;
-    top: -15px;
-    width: 9px;
-    height: 12px;
-    z-index: 8;
-    pointer-events: none;
-    animation: fall linear forwards;
+    top: 12px;
+    right: 12px;
+    z-index: 10;
+    border: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    background: #c75d87;
+    color: white;
+    font-size: 21px;
+    cursor: pointer;
 }
-
-@keyframes fall {
-    to {
-        transform: translateY(110vh) rotate(720deg);
-    }
-}
-
-/* Balloons */
-
-.balloon {
-    position: fixed;
-    bottom: -120px;
-    font-size: 40px;
-    animation: floatUp 12s linear infinite;
-    z-index: 0;
-    pointer-events: none;
-}
-
-@keyframes floatUp {
-    to {
-        transform: translateY(-120vh);
-    }
-}
-
-/* Cake */
 
 .cake-area {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 330px;
-    transition: all 1s ease;
+    margin: 35px auto;
+    transition: transform 1s ease;
+}
+
+.cake-area.shifted {
+    transform: translateX(110px) scale(.65);
 }
 
 .cake {
-    font-size: 155px;
-    position: relative;
-    transition: transform 1s ease;
-    animation: cakeBounce 2s infinite ease-in-out;
+    font-size: 110px;
+    animation: bounce 2s infinite ease-in-out;
 }
 
-@keyframes cakeBounce {
-    50% {transform: translateY(-10px);}
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
 }
 
-.flames {
-    font-size: 24px;
-    position: absolute;
-    top: 5px;
-    left: 50%;
-    transform: translateX(-50%);
-    animation: flicker .4s infinite alternate;
+.candle {
+    font-size: 28px;
+    animation: flicker .5s infinite alternate;
 }
 
 @keyframes flicker {
-    from {opacity:.6; transform:translateX(-50%) scale(.9);}
-    to {opacity:1; transform:translateX(-50%) scale(1.1);}
+    from { opacity: 1; }
+    to { opacity: .55; }
 }
 
-.wish-btn {
-    background: #c96f95;
+button.action {
+    background: #c75d87;
     color: white;
     border: none;
-    border-radius: 30px;
-    padding: 14px 30px;
+    border-radius: 25px;
+    padding: 13px 28px;
     font-size: 17px;
     cursor: pointer;
-    box-shadow: 0 5px 15px #c96f9566;
-    transition: .3s;
+    margin: 12px;
 }
-
-.wish-btn:hover {
-    transform: scale(1.06);
-    background: #ad527a;
-}
-
-/* Cake and letter transition */
-
-.cake-area.shifted {
-    min-height: 230px;
-    justify-content: flex-start;
-}
-
-.cake-area.shifted .cake {
-    transform: scale(.55);
-    transform-origin: center;
-    animation: none;
-}
-
-/* Letter */
 
 .letter {
     display: none;
-    background: #fff9f7;
-    border: 2px solid #f2c1d1;
-    border-radius: 18px;
-    padding: 28px 22px;
+    background: #fff8fb;
+    max-width: 600px;
     margin: 20px auto;
-    max-width: 620px;
-    box-shadow: 0 8px 25px #c96f9533;
-    text-align: left;
-    animation: openLetter 1.2s ease forwards;
-}
-
-.letter h2 {
-    text-align: center;
-    color: #ad527a;
-    margin-bottom: 20px;
-}
-
-.letter p {
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px #d9a0b5;
+    line-height: 1.9;
     font-size: 17px;
-    line-height: 1.8;
     white-space: pre-wrap;
 }
 
-@keyframes openLetter {
-    from {
-        opacity: 0;
-        transform: translateY(35px) scale(.92);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+.letter h2 {
+    color: #b34470;
 }
-
-/* Photos */
 
 .gallery {
     display: none;
-    margin-top: 45px;
-    animation: openLetter 1s ease;
-}
-
-.gallery h2 {
-    margin-bottom: 25px;
-}
-
-.photos {
-    display: grid;
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 15px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    gap: 12px;
 }
 
-.photo-card {
-    background: white;
-    padding: 10px 10px 24px;
-    border-radius: 5px;
-    box-shadow: 0 5px 15px #a34d7033;
-    transform: rotate(-2deg);
-}
-
-.photo-card:nth-child(even) {
-    transform: rotate(2deg);
-}
-
-.photo-card img {
+.gallery img {
     width: 100%;
-    aspect-ratio: 1 / 1;
+    height: 220px;
     object-fit: cover;
-    border-radius: 3px;
-    display: block;
-}
-
-.photo-card p {
-    margin-top: 12px;
-    font-size: 14px;
+    border-radius: 15px;
+    border: 4px solid white;
+    box-shadow: 0 3px 10px #d9a0b5;
 }
 
 .final-message {
     display: none;
-    margin-top: 35px;
-    font-size: 22px;
-    line-height: 1.6;
-    animation: openLetter 1s ease;
+    font-size: 24px;
+    color: #b34470;
+    padding: 20px;
+}
+
+.balloon {
+    position: fixed;
+    bottom: -100px;
+    font-size: 35px;
+    animation: float 9s linear infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.balloon:nth-of-type(1) { left: 8%; }
+.balloon:nth-of-type(2) { left: 82%; animation-delay: 3s; }
+.balloon:nth-of-type(3) { left: 45%; animation-delay: 5s; }
+
+@keyframes float {
+    to { transform: translateY(-120vh); }
+}
+
+.confetti {
+    position: fixed;
+    top: -15px;
+    font-size: 20px;
+    animation: fall 6s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
 }
 
 @media(max-width: 480px) {
-    .photos {
-        gap: 12px;
-    }
-
-    .cake {
-        font-size: 125px;
-    }
-
-    .letter {
-        padding: 22px 16px;
-    }
-
-    .letter p {
-        font-size: 15px;
-    }
+    h1 { font-size: 25px; }
+    .cake { font-size: 90px; }
+    .gallery img { height: 150px; }
+    .letter { margin: 15px; font-size: 16px; }
 }
-
 </style>
 </head>
 
 <body>
 
 <div class="banner">
-    <div class="flag"></div>
-    <div class="flag"></div>
-    <div class="flag"></div>
-    <div class="flag"></div>
-    <div class="flag"></div>
-    <div class="flag"></div>
-    <div class="flag"></div>
-    <div class="flag"></div>
-    <div class="flag"></div>
-    <div class="flag"></div>
-    <div class="flag"></div>
-    <div class="flag"></div>
+    <div class="flag"></div><div class="flag"></div>
+    <div class="flag"></div><div class="flag"></div>
+    <div class="flag"></div><div class="flag"></div>
+    <div class="flag"></div><div class="flag"></div>
 </div>
 
-<button class="music-btn" onclick="toggleMusic()" id="musicBtn">
-    ♫ Play Music
-</button>
+<button class="music-button" id="musicButton" onclick="toggleMusic()">♫</button>
 
 <audio id="birthdayMusic" loop>
     <source src="music/birthday-song.mp3" type="audio/mpeg">
 </audio>
 
-<div class="container">
+<div class="balloon">🎈</div>
+<div class="balloon">🎈</div>
+<div class="balloon">🎈</div>
 
-    <h1>🎉 HAPPY BIRTHDAY! 🎉</h1>
+<h1>🎉 HAPPY BIRTHDAY! 🎉</h1>
 
-    <p class="subtitle">
-        Today is all about you! ♡
-    </p>
+<p>Today is all about you! 🥳</p>
 
-    <section id="cakeSection">
+<div class="cake-area" id="cakeArea">
+    <div class="candle" id="candle">🕯️ 🕯️ 🕯️</div>
+    <div class="cake">🎂</div>
+</div>
 
-        <div class="cake-area" id="cakeArea">
+<button class="action" id="wishButton" onclick="makeWish()">
+    Make a wish! ✨
+</button>
 
-            <div class="cake">
-                <div class="flames" id="flames">🕯️</div>
-                🎂
-            </div>
-
-        </div>
-
-        <button class="wish-btn" id="wishBtn" onclick="makeWish()">
-            Make a wish! ✨
-        </button>
-
-    </section>
-
-    <section class="letter" id="letter">
-
-        <h2>💌 A Letter For You</h2>
-
-        <p id="letterText">
-HAPPY BIRTHDAY Badmosh ko 🥴😘
+<section class="letter" id="letter">
+    <h2>💌 A Letter For You</h2>
+    <p id="letterText">HAPPY BIRTHDAY Badmosh ko 🥴😘
 
 Jldi se firing krde ab, fir gedi maarne bhi jana h. iPhone se cake kaatna h. 🤙🏻
 
@@ -362,159 +228,61 @@ Aur kya hi bolu bss aise badmashi krte rho nightout maarte rho.
 
 Ek baari ptaka jaroor maarwaiyo nayan se.
 
-Ek baar fir Happy birthday Bhai 🥳
-        </p>
+Ek baar fir Happy birthday Bhai 🥳</p>
+</section>
 
-    </section>
+<div class="gallery" id="gallery">
+    <img src="photo%201.jpg" alt="Birthday photo 1">
+    <img src="Photo2.jpg" alt="Birthday photo 2">
+    <img src="photo3.jpg" alt="Birthday photo 3">
+    <img src="photo4.jpg" alt="Birthday photo 4">
+</div>
 
-    <section class="gallery" id="gallery">
-
-        <h2>📸 Some Beautiful Memories</h2>
-
-        <div class="photos">
-
-            <div class="photo-card">
-                <img src="photo1.jpg" alt="Photo 1">
-                <p>Memory 1 ♡</p>
-            </div>
-
-            <div class="photo-card">
-                <img src="photo2.jpg" alt="Photo 2">
-                <p>Memory 2 ♡</p>
-            </div>
-
-            <div class="photo-card">
-                <img src="photo3.jpg" alt="Photo 3">
-                <p>Memory 3 ♡</p>
-            </div>
-
-            <div class="photo-card">
-                <img src="photo4.jpg" alt="Photo 4">
-                <p>Memory 4 ♡</p>
-            </div>
-
-        </div>
-
-    </section>
-
-    <div class="final-message" id="finalMessage">
-        Once again, Happy Birthday! ❤️🎂
-    </div>
-
+<div class="final-message" id="finalMessage">
+    Once again, Happy Birthday! ❤️🎂
 </div>
 
 <script>
-
-// Music control
-
 const music = document.getElementById("birthdayMusic");
-  music.volume = 0.20;
-const musicBtn = document.getElementById("musicBtn");
+music.volume = 0.20;
 
-async function toggleMusic() {
+function toggleMusic() {
+    const button = document.getElementById("musicButton");
 
     if (music.paused) {
-        try {
-            await music.play();
-            musicBtn.textContent = "♫ Pause Music";
-        } catch (error) {
-            musicBtn.textContent = "♫ Tap to Play";
-        }
+        music.play().then(() => {
+            button.textContent = "♫";
+        }).catch(() => {
+            alert("Please check your music file and try again.");
+        });
     } else {
         music.pause();
-        musicBtn.textContent = "♫ Play Music";
+        button.textContent = "▶";
     }
-
 }
-
-// Confetti animation
-
-function launchConfetti() {
-
-    const symbols = ["🎉", "✨", "💗", "🎊"];
-
-    for (let i = 0; i < 55; i++) {
-
-        const confetti = document.createElement("div");
-
-        confetti.className = "confetti";
-        confetti.textContent =
-            symbols[Math.floor(Math.random() * symbols.length)];
-
-        confetti.style.left = Math.random() * 100 + "vw";
-        confetti.style.animationDuration =
-            (3 + Math.random() * 4) + "s";
-
-        document.body.appendChild(confetti);
-
-        setTimeout(() => confetti.remove(), 7500);
-
-    }
-
-}
-
-// Floating balloons
-
-function createBalloons() {
-
-    const balloons = ["🎈", "🎈", "🎈"];
-
-    balloons.forEach((symbol, index) => {
-
-        const balloon = document.createElement("div");
-
-        balloon.className = "balloon";
-        balloon.textContent = symbol;
-        balloon.style.left = (15 + index * 35) + "%";
-        balloon.style.animationDelay = index * 3 + "s";
-
-        document.body.appendChild(balloon);
-
-    });
-
-}
-
-createBalloons();
-launchConfetti();
-
-setInterval(launchConfetti, 5000);
-
-
-// Make a wish interaction
 
 function makeWish() {
+    document.getElementById("candle").style.display = "none";
+    document.getElementById("wishButton").style.display = "none";
 
-    const cakeArea = document.getElementById("cakeArea");
-    const wishBtn = document.getElementById("wishBtn");
-    const flames = document.getElementById("flames");
-    const letter = document.getElementById("letter");
-    const gallery = document.getElementById("gallery");
-    const finalMessage = document.getElementById("finalMessage");
+    document.getElementById("cakeArea").classList.add("shifted");
 
-    wishBtn.disabled = true;
-    wishBtn.style.display = "none";
-
-    // Blow out candles
-    flames.style.display = "none";
-
-    // Move cake aside
-    cakeArea.classList.add("shifted");
-
-    // Reveal letter
     setTimeout(() => {
-
-        letter.style.display = "block";
-
-        gallery.style.display = "block";
-
-        finalMessage.style.display = "block";
-
-        launchConfetti();
-
-    }, 900);
-
+        document.getElementById("letter").style.display = "block";
+        document.getElementById("gallery").style.display = "grid";
+        document.getElementById("finalMessage").style.display = "block";
+    }, 1000);
 }
 
+for (let i = 0; i < 22; i++) {
+    const piece = document.createElement("div");
+    piece.className = "confetti";
+    piece.textContent = ["🎊", "✨", "🎉", "💗"][i % 4];
+    piece.style.left = Math.random() * 100 + "%";
+    piece.style.animationDelay = Math.random() * 6 + "s";
+    piece.style.animationDuration = (4 + Math.random() * 5) + "s";
+    document.body.appendChild(piece);
+}
 </script>
 
 </body>
