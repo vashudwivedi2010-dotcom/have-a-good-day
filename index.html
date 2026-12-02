@@ -4,218 +4,283 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Special Day ✨</title>
+<title>A Little Surprise Awaits!</title>
 
 <style>
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  min-height: 100vh;
-  background: radial-gradient(circle at top, #25245a, #101329 55%, #080b19);
-  color: white;
-  font-family: Georgia, serif;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  text-align: center;
+    min-height: 100vh;
+    background: #fce4ec;
+    font-family: 'Georgia', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #a34d70;
 }
 
-.stars {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(2px 2px at 20% 30%, white, transparent),
-    radial-gradient(2px 2px at 70% 20%, #c4b5fd, transparent),
-    radial-gradient(2px 2px at 40% 75%, white, transparent),
-    radial-gradient(2px 2px at 85% 65%, white, transparent),
-    radial-gradient(2px 2px at 15% 85%, #c4b5fd, transparent);
-  background-size: 180px 180px;
-  animation: twinkle 4s infinite alternate;
+/* Hanging Pennant Banner */
+
+.banner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: nowrap;
+    padding: 12px 5px 0;
+    z-index: 2;
 }
 
-@keyframes twinkle {
-  from { opacity: .35; }
-  to { opacity: 1; }
+.banner::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #b76e8d;
 }
 
-.moon {
-  font-size: 48px;
-  margin-bottom: 20px;
-  filter: drop-shadow(0 0 18px #c4b5fd);
+.flag {
+    width: 34px;
+    height: 48px;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    margin: 0 3px;
+    position: relative;
+    z-index: 1;
 }
+
+.flag:nth-child(4n+1) { background: #f8aebe; }
+.flag:nth-child(4n+2) { background: #f7c8d5; }
+.flag:nth-child(4n+3) { background: #fff0f4; }
+.flag:nth-child(4n+4) { background: #e8a3bd; }
+
+/* Main Content */
 
 .container {
-  position: relative;
-  z-index: 1;
-  width: 90%;
-  max-width: 520px;
-  padding: 35px 20px;
-}
-
-.small {
-  color: #c4b5fd;
-  letter-spacing: 4px;
-  font-size: 11px;
-  text-transform: uppercase;
+    width: 90%;
+    max-width: 430px;
+    text-align: center;
+    padding: 30px 18px;
+    margin-top: 45px;
 }
 
 h1 {
-  font-size: clamp(32px, 8vw, 48px);
-  margin: 20px 0 12px;
-  font-weight: normal;
+    font-size: 30px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+    color: #a34d70;
 }
 
-.name {
-  color: #c4b5fd;
-  text-shadow: 0 0 20px #a78bfa;
+.subtitle {
+    font-size: 16px;
+    margin-bottom: 35px;
+    color: #b66b88;
 }
 
-.message {
-  color: #c2c3d5;
-  font-size: 15px;
-  line-height: 1.8;
-  margin: 20px auto 35px;
-  max-width: 360px;
-}
+/* Timer */
 
-.countdown {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 9px;
+.timer {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
 }
 
 .time-box {
-  background: #ffffff0c;
-  border: 1px solid #a78bfa55;
-  border-radius: 15px;
-  padding: 19px 5px;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 0 20px #8b5cf622;
+    background: #fff8fa;
+    padding: 16px 8px;
+    border-radius: 15px;
+    min-width: 75px;
+    box-shadow: 0 4px 12px #d99aaf55;
 }
 
-.number {
-  display: block;
-  font-family: Arial, sans-serif;
-  font-size: clamp(25px, 7vw, 36px);
-  color: #ddd6fe;
+.time-box span {
+    display: block;
+    font-size: 30px;
+    font-weight: bold;
+    color: #b65f83;
+    font-family: Arial, sans-serif;
 }
 
-.unit {
-  font-size: 10px;
-  color: #aaa6c8;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+.time-box small {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #b66b88;
 }
 
-.footer {
-  margin-top: 40px;
-  color: #aaa6c8;
-  font-size: 13px;
+/* Midnight Text */
+
+.waiting {
+    font-size: 15px;
+    margin-bottom: 25px;
 }
 
-#birthdayMessage {
-  display: none;
-  font-size: 25px;
-  color: #ddd6fe;
-  margin-top: 30px;
-  line-height: 1.6;
+/* Surprise Button */
+
+#surpriseButton {
+    display: none;
+    border: none;
+    background: #c96f95;
+    color: white;
+    padding: 15px 30px;
+    font-size: 17px;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #c96f9566;
+    transition: 0.3s;
 }
 
-@media(max-width:360px) {
-  .time-box { padding: 14px 2px; }
-  .unit { font-size: 8px; }
+#surpriseButton:hover {
+    background: #ad527a;
+    transform: scale(1.05);
+}
+
+@media(max-width: 360px) {
+    .timer {
+        gap: 5px;
+    }
+
+    .time-box {
+        min-width: 65px;
+        padding: 13px 5px;
+    }
+
+    .time-box span {
+        font-size: 25px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="stars"></div>
+<!-- Hanging Banner -->
 
-<main class="container">
+<div class="banner">
+    <div class="flag"></div>
+    <div class="flag"></div>
+    <div class="flag"></div>
+    <div class="flag"></div>
+    <div class="flag"></div>
+    <div class="flag"></div>
+    <div class="flag"></div>
+    <div class="flag"></div>
+    <div class="flag"></div>
+    <div class="flag"></div>
+    <div class="flag"></div>
+    <div class="flag"></div>
+    <div class="flag"></div>
+    <div class="flag"></div>
+    <div class="flag"></div>
+</div>
 
-  <div class="moon">☾</div>
+<!-- Main Page -->
 
-  <div class="small">A little countdown to a big day</div>
+<div class="container">
 
-  <h1>
-    happy birthday<br>
-    <span class="name">BHAi 🥴</span>
-  </h1>
+    <h1>A Little Surprise Awaits...</h1>
 
-  <p class="message">
-    Every special day deserves a beautiful beginning.
-    Something wonderful is just around the corner.
-  </p>
+    <p class="subtitle">
+        Someone's special day is almost here ♡
+    </p>
 
-  <div class="countdown" id="countdown">
+    <div class="timer" id="timer">
 
-    <div class="time-box">
-      <span class="number" id="days">00</span>
-      <span class="unit">Days</span>
+        <div class="time-box">
+            <span id="hours">00</span>
+            <small>HOURS</small>
+        </div>
+
+        <div class="time-box">
+            <span id="minutes">00</span>
+            <small>MINUTES</small>
+        </div>
+
+        <div class="time-box">
+            <span id="seconds">00</span>
+            <small>SECONDS</small>
+        </div>
+
     </div>
 
-    <div class="time-box">
-      <span class="number" id="hours">00</span>
-      <span class="unit">Hours</span>
-    </div>
+    <p class="waiting" id="waiting">
+        Waiting for midnight ✨
+    </p>
 
-    <div class="time-box">
-      <span class="number" id="minutes">00</span>
-      <span class="unit">Minutes</span>
-    </div>
+    <button id="surpriseButton" onclick="openSurprise()">
+        See what's here ♡
+    </button>
 
-    <div class="time-box">
-      <span class="number" id="seconds">00</span>
-      <span class="unit">Seconds</span>
-    </div>
-
-  </div>
-
-  <div id="birthdayMessage">
-    🎂 Happy Birthday! 🎉<br>
-    Today is all about you!
-  </div>
-
-  <div class="footer">
-    Made with love ♡
-  </div>
-
-</main>
+</div>
 
 <script>
-const birthday = new Date("2026-12-03T00:00:00").getTime();
 
-function updateCountdown() {
+// Birthday target: 3 December 2026, 12:00 AM IST
+const birthday = new Date("2026-12-03T00:00:00+05:30").getTime();
 
-  const now = new Date().getTime();
-  const difference = birthday - now;
+function updateTimer() {
 
-  if (difference <= 0) {
-    document.getElementById("countdown").style.display = "none";
-    document.getElementById("birthdayMessage").style.display = "block";
-    return;
-  }
+    // Always calculate using real current time
+    const now = Date.now();
 
-  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((difference / (1000 * 60)) % 60);
-  const seconds = Math.floor((difference / 1000) % 60);
+    const distance = birthday - now;
 
-  document.getElementById("days").textContent = String(days).padStart(2,"0");
-  document.getElementById("hours").textContent = String(hours).padStart(2,"0");
-  document.getElementById("minutes").textContent = String(minutes).padStart(2,"0");
-  document.getElementById("seconds").textContent = String(seconds).padStart(2,"0");
+    if (distance <= 0) {
+
+        document.getElementById("timer").style.display = "none";
+
+        document.getElementById("waiting").style.display = "none";
+
+        document.getElementById("surpriseButton").style.display = "inline-block";
+
+        clearInterval(timerInterval);
+
+        return;
+    }
+
+    const hours = Math.floor(distance / (1000 * 60 * 60));
+
+    const minutes = Math.floor(
+        (distance % (1000 * 60 * 60)) / (1000 * 60)
+    );
+
+    const seconds = Math.floor(
+        (distance % (1000 * 60)) / 1000
+    );
+
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
 }
 
-updateCountdown();
-setInterval(updateCountdown, 1000);
+// Update immediately and then every second
+updateTimer();
+
+const timerInterval = setInterval(updateTimer, 1000);
+
+
+// Page 2 navigation
+function openSurprise() {
+    window.location.href = "page2.html";
+}
+
 </script>
 
 </body>
